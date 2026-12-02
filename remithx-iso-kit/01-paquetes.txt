@@ -17,11 +17,17 @@ wget
 git
 unzip
 
-# Necesarios para Waydroid (Android)
+# Necesarios para Waydroid (Android) — waydroid y sus dependencias propias
+# (como python3-gbinder) se instalan solas desde el repo oficial de Waydroid,
+# agregado antes en el workflow; aquí solo van utilidades base que sí están
+# en los repos normales de Ubuntu.
 curl
 ca-certificates
 lxc
-python3-gbinder
 
-# Necesarios para Wine (Windows) — ver 03-instalar-wine.sh, usa el repo oficial de WineHQ
+# Necesarios para Wine (Windows) — el repo de WineHQ se agrega antes en el
+# workflow (ver .github/workflows/build-iso.yml). wine-stable-i386:i386 le
+# indica a live-build que debe habilitar la arquitectura i386 antes de
+# instalar paquetes (Wine la necesita para programas de Windows de 32 bits).
 software-properties-common
+wine-stable-i386:i386
